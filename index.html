@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sounds Human</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f2f8f4;--surface:#fff;--text:#1b2b23;--muted:#62756b;--line:#dbe8df;--soft:#e2f3e9;--accent:#25835a;--accent-text:#fff;--shadow:0 2px 14px rgba(30,70,50,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101814;--surface:#17221c;--text:#ecf4ef;--muted:#9db0a5;--line:#26352c;--soft:#1c2e24;--accent:#52c796;--accent-text:#08150e;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101814;--surface:#17221c;--text:#ecf4ef;--muted:#9db0a5;--line:#26352c;--soft:#1c2e24;--accent:#52c796;--accent-text:#08150e;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 20px 72px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}
+.brand{font-weight:800;font-size:19px}
+.who{font-size:14px;color:var(--muted)}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;max-width:14em}
+h2{font-size:24px;font-weight:800;margin:0 0 6px}
+h3{font-size:17px;font-weight:800;margin:0}
+.lede{font-size:19px;color:var(--muted);margin:0;max-width:28em}
+.sub{color:var(--muted);margin:0 0 18px}
+.menu{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
+.mi{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:13px 24px;font-weight:700;cursor:pointer;text-align:left}
+.mi small{display:none}
+.mi.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text);box-shadow:var(--shadow)}
+.sec{margin-top:64px}
+.ba{display:grid;gap:14px;margin-top:16px}
+@media(min-width:640px){.ba{grid-template-columns:1fr 1fr}}
+.ba>div{background:var(--surface);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.ba .after{background:var(--soft)}
+.ba .lbl{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.ba .after .lbl{color:var(--accent)}
+.ba p{margin:0}
+ol.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
+@media(min-width:640px){ol.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;background:var(--surface);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:800;margin-bottom:12px}
+.steps b{display:block;font-weight:800}.steps span{color:var(--muted);font-size:16px}
+.avg{color:var(--muted);font-size:15px;font-weight:600}
+.revs{display:grid;gap:14px;margin-top:14px}
+@media(min-width:640px){.revs{grid-template-columns:1fr 1fr}}
+.rev{background:var(--surface);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.stars{color:var(--accent);letter-spacing:2px;font-size:15px}
+.rev p{margin:6px 0 10px;font-size:16.5px}
+.by{font-size:14px;color:var(--muted);display:flex;gap:10px;font-weight:600}
+.hint{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+details{background:var(--surface);border-radius:18px;padding:16px 20px;margin-top:10px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}details[open] summary::after{content:"−"}
+details p{margin:8px 0 0;color:var(--muted)}
+#subbox{background:var(--soft);border-radius:26px;padding:28px 24px}
+.sub-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;max-width:500px}
+.sub-row input{flex:1;min-width:200px}
+input,textarea{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:13px 16px;font-size:16px;width:100%}
+.ok{color:var(--accent);font-weight:700}
+.btn,.go{border:0;border-radius:999px;padding:13px 26px;font-weight:700;background:var(--accent);color:var(--accent-text);cursor:pointer;box-shadow:var(--shadow)}
+.go:disabled{opacity:.55;cursor:default}
+.small{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
+.err{color:#b3261e;font-size:14px;margin:8px 0 0}.err:empty{display:none}
+.closing{margin-top:64px;background:var(--soft);border-radius:26px;padding:32px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.closing h2{margin:0}
+.back{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0;margin-bottom:22px;font-weight:700}
+.view{display:none}.view.on{display:block}
+.pane{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);margin-top:18px;overflow:hidden}
+.pane>.head{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 0;font-size:14px;font-weight:700;color:var(--muted)}
+.pane textarea,.out{border:0;border-radius:0;background:transparent;min-height:160px;padding:12px 20px 20px;display:block;resize:vertical;outline:0;width:100%}
+.out{white-space:pre-wrap;min-height:120px}
+.out:empty::before{content:"Your rewrite will show up here.";color:var(--muted)}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;padding:9px 16px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:700;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-text)}
+.rv{display:none;background:var(--surface);border:2px solid var(--accent);border-radius:22px;padding:20px;margin-top:18px}.rv.on{display:block}
+.pick5{display:flex;gap:2px;margin:8px 0}
+.pick5 button{border:0;background:transparent;font-size:30px;line-height:1;color:var(--line);cursor:pointer;padding:2px}
+.pick5 button.on{color:var(--accent)}
+.rv textarea{min-height:80px;border:1.5px solid var(--line);border-radius:16px;padding:12px 16px}
+.rv .acts{display:flex;gap:8px;margin-top:12px}
+.field{display:block;margin-bottom:14px;font-size:14px;font-weight:700;color:var(--muted)}
+.field input{margin-top:6px}
+.plans{display:grid;gap:14px;margin-top:20px}
+@media(min-width:700px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{background:var(--surface);border-radius:24px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;border:2px solid transparent}
+.plan.pop{border-color:var(--accent)}
+.price{font-size:36px;font-weight:800;letter-spacing:-.02em;margin:4px 0 0}
+.price span{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:14px 0 20px;flex:1}
+.plan li{padding:4px 0 4px 24px;position:relative;font-size:15.5px}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+.pick{display:block;text-align:center;text-decoration:none;border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:12px;font-weight:800;cursor:pointer}
+.pop .pick{background:var(--accent);color:var(--accent-text)}
+.note{color:var(--muted);font-size:14.5px;margin-top:16px;min-height:22px}
+
+.who{cursor:pointer}
+.hh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hsum{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}
+.hsum small{color:var(--muted);font-weight:600;font-size:13.5px}
+.hsum span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+details .lab{font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 2px}
+details .txt{white-space:pre-wrap;margin:0;color:var(--text)}
+.dacts{display:flex;gap:8px;margin-top:14px}
+.empty{color:var(--muted);margin:18px 0}
+.acct{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:6px 22px;margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1.5px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row span:first-child{color:var(--muted);font-weight:600}
+.row span:last-child{font-weight:700;text-align:right;overflow-wrap:anywhere}
+.acts2{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.topbar{position:relative}
+.lft{display:flex;align-items:center;gap:12px}
+.hbtn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;width:42px;height:42px;font-size:20px;line-height:1;cursor:pointer;box-shadow:var(--shadow)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:19}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(330px,86vw);background:var(--surface);z-index:20;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto;box-shadow:0 0 30px rgba(0,0,0,.25)}
+.drawer.open{transform:none;visibility:visible}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin:0 4px 14px}
+#newchat{width:100%;margin-bottom:14px}
+.hrow{display:flex;align-items:center;border-radius:14px}
+.hrow:hover,.hrow.cur{background:var(--soft)}
+.hopen{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;border-radius:14px}
+.hopen .ht{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.hopen small{color:var(--muted);font-size:13px}
+.hdel{border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:8px 12px}
+.who{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:700;color:var(--text)}
+.who:empty{display:none}
+.who{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acpanel{position:absolute;right:0;top:48px;z-index:5;width:min(340px,100%);background:var(--surface);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 8px 28px rgba(30,70,50,.18);padding:6px 20px 18px}
+.acpanel .acct{box-shadow:none;border-radius:0;padding:0;margin-top:6px}
+.acpanel .acts2{margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<div class="topbar"><div class="lft"><button class="hbtn" id="hbtn" aria-label="Open history" hidden>☰</button><span class="brand">Sounds Human</span></div><button class="who" id="who" aria-expanded="false" aria-controls="acpanel"></button>
+<div class="acpanel" id="acpanel" hidden>
+<div class="acct" id="acrows"></div>
+<div class="acts2"><button class="small" id="acclear" style="padding:11px 18px">Clear history</button><button class="small" id="acout" style="padding:11px 18px">Sign out</button></div>
+<p class="hint">Your account and history are saved on this device only.</p>
+</div></div>
+
+<section class="view on" id="v-home">
+<h1>Make AI writing sound like a person wrote it.</h1>
+<p class="lede">Paste the text, pick a tone, and get something that sounds like you.</p>
+<div class="menu" id="menu"></div>
+
+<div class="sec"><h2>Before and after</h2>
+<div class="ba">
+<div><div class="lbl">Before</div><p>In today’s fast-paced world, it is important to note that effective communication plays a pivotal role in fostering strong relationships.</p></div>
+<div class="after"><div class="lbl">After</div><p>Good communication matters. It’s what keeps relationships strong, plain and simple.</p></div>
+</div></div>
+
+<div class="sec"><h2>How it works</h2>
+<ol class="steps">
+<li><div><b>Paste your text</b><span>Anything that reads stiff or robotic.</span></div></li>
+<li><div><b>Pick a tone</b><span>Casual, Natural or Polished.</span></div></li>
+<li><div><b>Copy the result</b><span>Your facts and names stay as they were.</span></div></li>
+</ol></div>
+
+<div class="sec" id="reviews"><h2>Reviews</h2>
+<div class="avg" id="avg"></div>
+<div class="revs" id="revs"></div>
+<p class="hint" id="revnote"></p></div>
+
+<div class="sec"><h2>Questions</h2>
+<details><summary>Will it change what my text says?</summary><p>It changes how things are said, not what is said. Facts, names and numbers should stay the same, but read the result before you use it.</p></details>
+<details><summary>Can it beat AI detectors?</summary><p>No tool can promise that. This one makes writing sound more natural, but detectors vary and nothing is guaranteed.</p></details>
+<details><summary>Does it keep my text?</summary><p>Your text is sent to Claude to be rewritten and isn’t stored on our server. Your history is saved on your own device.</p></details>
+</div>
+
+<div class="sec" id="subbox"><h2>Get updates</h2>
+<p class="sub" style="margin:0">New features and plan news. Nothing else.</p>
+<div id="subform"><div class="sub-row"><input id="subem" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address"><button class="btn" id="subgo">Subscribe</button></div>
+<p class="err" id="suberr" role="alert"></p>
+<p class="hint">You can ask to be removed any time.</p></div>
+<p class="ok" id="subok" hidden>You’re on the list. Thanks.</p></div>
+
+<div class="closing"><h2>Try it on your own text.</h2><button class="btn" id="cta">Start now</button></div>
+</section>
+
+<section class="view" id="v-signin">
+<button class="back" data-go="home">← Back</button>
+<h1 id="sitle" style="font-size:36px">Sign in</h1><p class="sub">Use your email and a password.</p>
+<div style="max-width:420px">
+<label class="field" id="nmw" style="display:none">Name<input id="nm" autocomplete="name" placeholder="Your name"></label>
+<label class="field">Email<input id="em" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label class="field">Password<input id="pw" type="password" autocomplete="current-password" placeholder="At least 8 characters"></label>
+<p class="err" id="serr" role="alert"></p>
+<button class="go" id="si" style="margin-top:8px">Sign in</button>
+<button class="back" id="swm" style="margin:14px 0 0;display:block">New here? Create an account</button>
+<button class="back" id="fgt" style="margin:10px 0 0;display:block">Forgot your password?</button>
+</div>
+</section>
+
+<section class="view" id="v-forgot">
+<button class="back" data-go="signin">← Back</button>
+<h1 style="font-size:36px">Reset your password</h1><p class="sub">Enter your email and we’ll send you a link.</p>
+<div style="max-width:420px">
+<label class="field">Email<input id="fem" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<p class="err" id="ferr" role="alert"></p><p class="ok" id="fok"></p>
+<button class="go" id="fgo" style="margin-top:8px">Send reset link</button>
+</div>
+</section>
+
+<section class="view" id="v-reset">
+<h1 style="font-size:36px">Choose a new password</h1><p class="sub">Use at least 8 characters.</p>
+<div style="max-width:420px">
+<label class="field">New password<input id="rpw" type="password" autocomplete="new-password" placeholder="New password"></label>
+<p class="err" id="rerr2" role="alert"></p>
+<button class="go" id="rgo" style="margin-top:8px">Save password</button>
+</div>
+</section>
+
+<section class="view" id="v-tool">
+<h1 style="font-size:36px">Humanize your text</h1>
+<div class="pane">
+<div class="head"><span>Your text</span><span id="inCount">0 words</span></div>
+<textarea id="inp" placeholder="Paste your text here…"></textarea>
+</div>
+<div class="bar">
+<div class="seg" id="tones">
+<button data-t="casual" aria-pressed="false">Casual</button>
+<button data-t="conversational" aria-pressed="true">Natural</button>
+<button data-t="professional" aria-pressed="false">Polished</button>
+</div>
+<button class="go" id="go">Humanize</button>
+</div>
+<p class="err" id="err" role="alert"></p>
+<div class="pane">
+<div class="head"><span>Result</span><button class="small" id="copy">Copy</button></div>
+<div class="out" id="out"></div>
+</div>
+<div class="rv" id="rv">
+<h3>How did it go?</h3><p class="sub" style="margin:2px 0 0;font-size:14px">Your review will show on the public page.</p>
+<div class="pick5" id="pick5"></div>
+<textarea id="rtext" maxlength="300" placeholder="What did you think? (optional)"></textarea>
+<p class="err" id="rerr" role="alert"></p>
+<div class="acts"><button class="small" id="rskip">Not now</button><button class="go" id="rsend">Post review</button></div>
+</div>
+<p class="ok" id="dnote"></p>
+</section>
+
+<section class="view" id="v-plans">
+<button class="back" data-go="home">← Back</button>
+<h1 style="font-size:36px">Plans</h1><p class="sub">Start free. Upgrade when you need more.</p>
+<div class="plans">
+<div class="plan"><h3>Free</h3><div class="price">$0<span> /month</span></div>
+<ul><li>500 words per day</li><li>All three tones</li><li>One-tap copy</li></ul>
+<button class="pick" data-p="Free">Get started</button></div>
+<div class="plan pop"><h3>Pro</h3><div class="price">$29.99<span> /month</span></div>
+<ul><li>2,000 words per day</li><li>Longer documents</li><li>Faster rewrites</li><li>Priority support</li></ul>
+<a class="pick" data-p="Pro" href="https://buy.stripe.com/00w6oH5JqexZ35S3AxbAs00" target="_blank" rel="noopener">Choose Pro</a></div>
+<div class="plan"><h3>Max</h3><div class="price">$69.99<span> /month</span></div>
+<ul><li>Unlimited words</li><li>Up to 5 seats</li><li>Shared style presets</li><li>Priority support</li></ul>
+<a class="pick" data-p="Max" href="https://buy.stripe.com/9B66oHb3K61t49W8URbAs01" target="_blank" rel="noopener">Choose Max</a></div>
+</div>
+<p class="note" id="note"></p>
+</section>
+</main>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="History" aria-hidden="true">
+<div class="dhead"><h3>History</h3><button class="small" id="dclose">Close</button></div>
+<button class="go" id="newchat">+ New rewrite</button>
+<button class="small" id="dplans" style="width:100%;margin-bottom:14px;padding:11px 18px">See plans</button>
+<div id="hlist"></div>
+<p class="empty" id="hempty" hidden>Nothing here yet. Your rewrites will show up here after you humanize some text.</p>
+</aside>
+<script>
+const $=id=>document.getElementById(id);
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const TN={casual:"Casual",conversational:"Natural",professional:"Polished"};
+let tone="conversational",busy=false,user=null,token=null,curId=null;
+try{token=localStorage.getItem("sh_token")}catch(e){}
+async function api(path,body){
+const r=await fetch(path,{method:body?"POST":"GET",headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:body?JSON.stringify(body):undefined});
+let d={};try{d=await r.json()}catch(e){}
+if(!r.ok){const e=new Error(d.error||"Something went wrong. Try again.");e.status=r.status;throw e}
+return d}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+const fmt=ts=>new Date(ts).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+function setToken(t){token=t;try{t?localStorage.setItem("sh_token",t):localStorage.removeItem("sh_token")}catch(e){}}
+
+/* navigation */
+function show(v){
+if(v==="home"&&user)v="tool";
+$("hbtn").hidden=!user;$("acpanel").hidden=true;$("who").setAttribute("aria-expanded","false");$("dnote").textContent="";
+$("who").textContent=user?user.name:"";
+document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+window.scrollTo(0,0);
+if(v==="home")renderMenu();
+if(v==="tool")refreshMine();
+if(v==="plans"){refreshMe().then(setPlanLinks);setPlanLinks()}}
+function mi(label,go,primary){const b=el("button","mi"+(primary?" primary":""),label);b.addEventListener("click",go);return b}
+function renderMenu(){
+$("menu").textContent="";
+document.querySelector("#v-home .lede").textContent="Paste the text, pick a tone, and get something that sounds like you.";
+$("menu").append(mi("Sign in to start",()=>show("signin"),true),mi("Plans",()=>show("plans")))}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
+$("cta").addEventListener("click",()=>show(user?"tool":"signin"));
+async function refreshMe(){if(!token)return;try{user=await api("/api/me");$("who").textContent=user.name;if(!$("acpanel").hidden)renderAccount()}catch(e){if(e.status===401){setToken(null);user=null;show("home")}}}
+window.addEventListener("focus",refreshMe);
+
+/* sign in / up */
+let mode="in";
+function setMode(m){mode=m;$("nmw").style.display=m==="up"?"block":"none";$("sitle").textContent=m==="up"?"Create your account":"Sign in";$("si").textContent=m==="up"?"Create account":"Sign in";$("swm").textContent=m==="up"?"Already have an account? Sign in":"New here? Create an account";$("pw").autocomplete=m==="up"?"new-password":"current-password";$("serr").textContent=""}
+$("swm").addEventListener("click",()=>setMode(mode==="in"?"up":"in"));
+$("si").addEventListener("click",async()=>{
+const name=$("nm").value.trim(),email=$("em").value.trim(),password=$("pw").value;
+if(mode==="up"&&!name){$("serr").textContent="Please enter your name.";return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$("serr").textContent="Please enter a valid email.";return}
+if(!password){$("serr").textContent="Please enter your password.";return}
+$("serr").textContent="";$("si").disabled=true;
+try{const d=await api(mode==="up"?"/api/signup":"/api/login",{name,email,password});setToken(d.token);user=d.user;$("pw").value="";show("home")}
+catch(e){$("serr").textContent=e.message}
+$("si").disabled=false});
+async function signOut(){try{await api("/api/logout",{})}catch(e){}setToken(null);user=null;show("home")}
+
+/* forgot / reset password */
+let resetToken=null;
+$("fgt").addEventListener("click",()=>{$("fem").value=$("em").value;$("ferr").textContent="";$("fok").textContent="";show("forgot")});
+$("fgo").addEventListener("click",async()=>{
+const email=$("fem").value.trim();
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$("ferr").textContent="Please enter a valid email.";return}
+$("ferr").textContent="";$("fok").textContent="";$("fgo").disabled=true;
+try{await api("/api/forgot",{email});$("fok").textContent="If that email has an account, a reset link is on its way. Check your inbox and spam."}
+catch(e){$("ferr").textContent=e.message}
+$("fgo").disabled=false});
+$("rgo").addEventListener("click",async()=>{
+const password=$("rpw").value;
+if(password.length<8){$("rerr2").textContent="Use at least 8 characters.";return}
+$("rerr2").textContent="";$("rgo").disabled=true;
+try{const d=await api("/api/reset",{token:resetToken,password});resetToken=null;setToken(d.token);user=d.user;$("rpw").value="";show("home");$("dnote").textContent="Your password is updated."}
+catch(e){$("rerr2").textContent=e.message}
+$("rgo").disabled=false});
+
+/* rewriting */
+$("inp").addEventListener("input",()=>{$("inCount").textContent=words($("inp").value)+" words"});
+document.querySelectorAll("#tones button").forEach(b=>b.addEventListener("click",()=>{
+tone=b.dataset.t;document.querySelectorAll("#tones button").forEach(c=>c.setAttribute("aria-pressed",String(c===b)))}));
+$("go").addEventListener("click",async()=>{
+const text=$("inp").value.trim();
+if(!user){show("signin");return}
+if(!text||busy)return;
+busy=true;$("go").disabled=true;$("go").textContent="Rewriting…";$("err").textContent="";$("out").textContent="";
+try{const d=await api("/api/humanize",{text,tone});
+$("out").textContent=d.text;user.used=d.used;user.limit=d.limit;saveHist(text,d.text,tone);refreshMine();maybeAskReview()}
+catch(e){if(e.status===401){setToken(null);user=null;show("signin")}$("err").textContent=e.message}
+busy=false;$("go").disabled=false;$("go").textContent="Humanize"});
+$("copy").addEventListener("click",()=>{const t=$("out").textContent;if(t)copyText(t,$("copy"))});
+async function copyText(t,btn){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(_){}}
+btn.textContent=ok?"Copied":"Select & copy";setTimeout(()=>{btn.textContent="Copy"},1500)}
+
+/* history (kept on this device) */
+const hk=()=>"humanize_hist_"+(user?user.email.toLowerCase():"");
+function getHist(){try{return JSON.parse(localStorage.getItem(hk())||"[]")}catch(e){return[]}}
+function setHist(a){try{localStorage.setItem(hk(),JSON.stringify(a.slice(0,50)))}catch(e){}}
+function saveHist(i,o,t){if(!user)return;const a=getHist();const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);curId=id;a.unshift({id,i,o,t,ts:Date.now()});setHist(a)}
+function refreshMine(){$("hbtn").hidden=!user;if(user){renderHistory();renderAccount()}else closeDrawer()}
+function renderHistory(){
+if(!user)return;
+const box=$("hlist");box.textContent="";const a=getHist();$("hempty").hidden=a.length>0;
+a.forEach(h=>{const row=el("div","hrow"+(h.id===curId?" cur":""));
+const b=el("button","hopen");b.append(el("span","ht",h.i.replace(/\s+/g," ").trim().slice(0,60)||"Untitled"),el("small",null,fmt(h.ts)+" • "+(TN[h.t]||"Natural")));
+b.addEventListener("click",()=>openHist(h));
+const x=el("button","hdel","×");x.setAttribute("aria-label","Delete this rewrite");x.addEventListener("click",()=>{setHist(getHist().filter(z=>z.id!==h.id));if(curId===h.id)curId=null;renderHistory()});
+row.append(b,x);box.appendChild(row)})}
+function openHist(h){curId=h.id;$("inp").value=h.i;$("inCount").textContent=words(h.i)+" words";$("out").textContent=h.o;$("err").textContent="";tone=TN[h.t]?h.t:"conversational";document.querySelectorAll("#tones button").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.t===tone)));show("tool");closeDrawer();window.scrollTo(0,0)}
+function openDrawer(){if(!user)return;renderHistory();$("drawer").classList.add("open");$("drawer").setAttribute("aria-hidden","false");$("scrim").hidden=false;$("dclose").focus()}
+function closeDrawer(){$("drawer").classList.remove("open");$("drawer").setAttribute("aria-hidden","true");$("scrim").hidden=true}
+$("hbtn").addEventListener("click",openDrawer);$("dclose").addEventListener("click",closeDrawer);$("scrim").addEventListener("click",closeDrawer);
+$("dplans").addEventListener("click",()=>{show("plans");closeDrawer()});
+$("newchat").addEventListener("click",()=>{curId=null;$("inp").value="";$("inCount").textContent="0 words";$("out").textContent="";$("err").textContent="";show("tool");closeDrawer()});
+
+/* account panel */
+function renderAccount(){
+if(!user)return;
+const rows=[["Name",user.name],["Email",user.email],["Plan",user.plan],["Words used today",user.limit==null?user.used+" (unlimited)":user.used+" of "+user.limit],["Rewrites saved",String(getHist().length)]];
+const box=$("acrows");box.textContent="";
+rows.forEach(r=>{const d=el("div","row");d.append(el("span",null,r[0]),el("span",null,r[1]));box.appendChild(d)})}
+function closeAcct(){$("acpanel").hidden=true;$("who").setAttribute("aria-expanded","false")}
+$("who").addEventListener("click",e=>{e.stopPropagation();if(!user)return;const p=$("acpanel");p.hidden=!p.hidden;$("who").setAttribute("aria-expanded",String(!p.hidden));if(!p.hidden)refreshMe().then(renderAccount)});
+document.addEventListener("click",e=>{if(!$("acpanel").hidden&&!$("acpanel").contains(e.target))closeAcct()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAcct();closeDrawer()}});
+$("acout").addEventListener("click",signOut);
+$("acclear").addEventListener("click",()=>{if($("acclear").dataset.c==="1"){setHist([]);curId=null;$("acclear").dataset.c="";$("acclear").textContent="Clear history";renderAccount();renderHistory();return}
+$("acclear").dataset.c="1";$("acclear").textContent="Tap again to confirm";setTimeout(()=>{$("acclear").dataset.c="";$("acclear").textContent="Clear history"},3000)});
+
+/* plans: Stripe links carry this account's id so the webhook can activate the plan */
+function setPlanLinks(){
+document.querySelectorAll("a.pick").forEach(a=>{const b=a.dataset.base||(a.dataset.base=a.getAttribute("href"));
+a.href=user?b+"?prefilled_email="+encodeURIComponent(user.email)+"&client_reference_id="+encodeURIComponent(user.id):b});
+$("note").textContent=user?"You’re on the "+user.plan+" plan. After you pay, your plan switches on automatically for this account. Come back to this page if it hasn’t updated yet.":"Everyone starts on Free. Sign in before choosing a paid plan so it can be linked to your account."}
+document.querySelectorAll(".pick").forEach(b=>b.addEventListener("click",e=>{
+if(b.dataset.p==="Free"){show(user?"tool":"signin");return}
+if(!user){e.preventDefault();show("signin");$("serr").textContent="Sign in first so your plan can be linked to this account."}}));
+
+/* reviews */
+const SAMPLES=[
+{name:"Maya R.",rating:5,text:"Turned my stiff essay intro into something I’d actually say out loud. Saved me an hour."},
+{name:"Jordan T.",rating:4,text:"The casual tone is great for emails. Kept all my numbers and names intact."},
+{name:"Priya S.",rating:5,text:"Simple and quick. Paste, pick a tone, done."},
+{name:"Chris L.",rating:4,text:"Polished mode made a dry report sound like a person wrote it."}];
+let real=[],rating=0;
+const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+function renderReviews(){
+const list=real.slice(0,6).concat(SAMPLES.slice(0,Math.max(0,4-real.length)).map(r=>({...r,smp:1})));
+const box=$("revs");box.textContent="";
+list.forEach(r=>{const c=el("div","rev");
+c.append(el("div","stars",stars(r.rating)),el("p",null,r.text||"(No comment)"));
+const by=el("div","by");by.appendChild(el("span",null,r.name));if(r.smp)by.appendChild(el("span","smp","Sample"));c.appendChild(by);box.appendChild(c)});
+if(real.length){const a=real.reduce((x,r)=>x+r.rating,0)/real.length;$("avg").textContent="★ "+a.toFixed(1)+" average from "+real.length+(real.length===1?" review":" reviews")}else $("avg").textContent="";
+$("revnote").textContent=real.length<4?"Reviews marked Sample are placeholders until more real ones come in.":""}
+async function loadReviews(){try{real=(await api("/api/reviews")).reviews||[]}catch(e){}renderReviews()}
+for(let i=1;i<=5;i++){const b=el("button",null,"★");b.setAttribute("aria-label",i+" stars");
+b.addEventListener("click",()=>{rating=i;[...$("pick5").children].forEach((x,j)=>x.classList.toggle("on",j<i))});$("pick5").appendChild(b)}
+let reviewed=false;try{reviewed=localStorage.getItem("humanize_reviewed")==="1"}catch(e){}
+function maybeAskReview(){if(user&&!reviewed)$("rv").classList.add("on")}
+$("rskip").addEventListener("click",()=>$("rv").classList.remove("on"));
+$("rsend").addEventListener("click",async()=>{
+if(!rating){$("rerr").textContent="Tap a star rating first.";return}
+$("rerr").textContent="";$("rsend").disabled=true;
+try{await api("/api/reviews",{rating,text:$("rtext").value.trim().slice(0,300)})}
+catch(e){if(e.status!==409){$("rerr").textContent=e.message;$("rsend").disabled=false;return}}
+reviewed=true;try{localStorage.setItem("humanize_reviewed","1")}catch(e){}
+$("rv").classList.remove("on");$("rsend").disabled=false;$("rtext").value="";
+$("dnote").textContent="Thanks! Your review is now on the public page.";loadReviews()});
+
+/* email updates */
+try{if(localStorage.getItem("humanize_sub")==="1"){$("subform").hidden=true;$("subok").hidden=false}}catch(e){}
+$("subgo").addEventListener("click",async()=>{
+const e=$("subem").value.trim().toLowerCase();
+if(!/^[a-z0-9._+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/.test(e)||e.length>120){$("suberr").textContent="Please enter a valid email.";return}
+$("suberr").textContent="";$("subgo").disabled=true;
+try{await api("/api/subscribe",{email:e});try{localStorage.setItem("humanize_sub","1")}catch(x){}$("subform").hidden=true;$("subok").hidden=false}
+catch(x){$("suberr").textContent="Couldn’t save that. Try again in a moment."}
+$("subgo").disabled=false});
+
+/* start */
+renderReviews();loadReviews();
+(async()=>{
+const m=location.hash.match(/^#reset=([a-f0-9]+)$/);
+if(m){resetToken=m[1];history.replaceState(null,"",location.pathname)}
+if(token){try{user=await api("/api/me")}catch(e){setToken(null)}}
+show(m?"reset":"home")})();
+</script>
+</body>
+</html>
